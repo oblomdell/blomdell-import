@@ -55,9 +55,9 @@ export default function Privatimport() {
                         .
                     </p>
                     <p className="mb-2">
-                        Våra viner kan man beställa direkt via Systembolaget{" "}
+                        Våra viner kan man beställa direkt via{" "}
                         <ExternalLink href="https://www.systembolaget.se/sortiment/?q=blomdell">
-                            här
+                            Systembolaget
                         </ExternalLink>
                         .
                     </p>
