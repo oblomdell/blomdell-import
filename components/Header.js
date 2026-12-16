@@ -28,7 +28,7 @@ function NavLinks({ pathname, onClick }) {
                     aria-current={active ? "page" : undefined}
                     className={`${
                         active ? "text-blue-950 underline" : ""
-                    } hover:underline focus:underline underline-offset-4`}
+                    } inline-block py-1 -my-1 hover:underline focus:underline underline-offset-4`}
                 >
                     {label}
                 </Link>
@@ -82,7 +82,7 @@ export default function Header() {
                 <button
                     type="button"
                     onClick={() => setMenuOpen(true)}
-                    className="text-2xl"
+                    className="text-2xl p-2 -m-2"
                     aria-label="Öppna meny"
                     aria-expanded={menuOpen}
                     aria-controls="mobilmeny"
@@ -107,7 +107,7 @@ export default function Header() {
                         <button
                             type="button"
                             onClick={closeMenu}
-                            className="text-2xl"
+                            className="text-2xl p-2 -m-2"
                             aria-label="Stäng meny"
                             autoFocus
                         >

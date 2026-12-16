@@ -47,6 +47,7 @@ export default function OrderButton({
                 className={`${askClass} ${askSizes[size]} ${className}`}
             >
                 Fråga om tillgänglighet
+                {productName && <span className="sr-only"> för {productName}</span>}
             </a>
         );
     }
@@ -55,6 +56,7 @@ export default function OrderButton({
         return (
             <Link href={orderLink} className={classes}>
                 {label}
+                {productName && <span className="sr-only"> {productName}</span>}
             </Link>
         );
     }
@@ -62,6 +64,7 @@ export default function OrderButton({
     return (
         <a href={orderLink} target="_blank" rel="noopener noreferrer" className={classes}>
             {label}
+            {productName && <span className="sr-only"> {productName}</span>}
         </a>
     );
 }
