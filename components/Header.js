@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { makeOthersInert, trapTab } from "@/lib/a11y";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -28,7 +29,7 @@ function NavLinks({ pathname, onClick }) {
                     aria-current={active ? "page" : undefined}
                     className={`${
                         active ? "text-blue-950 underline" : ""
-                    } hover:underline focus:underline underline-offset-4`}
+                    } inline-block py-1 -my-1 hover:underline focus:underline underline-offset-4`}
                 >
                     {label}
                 </Link>
@@ -51,17 +52,36 @@ function Logo({ className, eager = false }) {
 export default function Header() {
     const pathname = usePathname();
     const [menuOpen, setMenuOpen] = useState(false);
-    const closeMenu = () => setMenuOpen(false);
+    const menuRef = useRef(null);
+    const openButtonRef = useRef(null);
+    const restoreFocus = useRef(false);
+    // restore=true (✕ eller Esc): fokus tillbaka till menyknappen. Vid sidbyte via
+    // en menylänk ska fokus inte flyttas dit.
+    const closeMenu = (restore = true) => {
+        restoreFocus.current = restore === true;
+        setMenuOpen(false);
+    };
 
-    // Mobilmenyn: stäng med Esc och lås skrollning av sidan bakom medan den är öppen.
+    // Mobilmenyn: stäng med Esc, håll Tab inne i menyn, gör sidan bakom overksam
+    // och lås skrollning medan den är öppen.
     useEffect(() => {
-        if (!menuOpen) return;
-        const onKeyDown = (e) => e.key === "Escape" && closeMenu();
+        if (!menuOpen) {
+            if (restoreFocus.current) openButtonRef.current?.focus();
+            restoreFocus.current = false;
+            return;
+        }
+        const onKeyDown = (e) => {
+            if (e.key === "Escape") closeMenu();
+            trapTab(e, menuRef.current);
+        };
         document.addEventListener("keydown", onKeyDown);
         document.body.style.overflow = "hidden";
+        const content = [document.getElementById("innehall"), document.querySelector("footer")].filter(Boolean);
+        content.forEach((el) => (el.inert = true));
         return () => {
             document.removeEventListener("keydown", onKeyDown);
             document.body.style.overflow = "";
+            content.forEach((el) => (el.inert = false));
         };
     }, [menuOpen]);
 
@@ -80,9 +100,10 @@ export default function Header() {
                     <Logo className="h-16 w-auto" eager />
                 </Link>
                 <button
+                    ref={openButtonRef}
                     type="button"
                     onClick={() => setMenuOpen(true)}
-                    className="text-2xl"
+                    className="text-2xl p-2 -m-2"
                     aria-label="Öppna meny"
                     aria-expanded={menuOpen}
                     aria-controls="mobilmeny"
@@ -95,19 +116,20 @@ export default function Header() {
             {menuOpen && (
                 <div
                     id="mobilmeny"
+                    ref={menuRef}
                     role="dialog"
                     aria-modal="true"
                     aria-label="Meny"
                     className="md:hidden fixed inset-0 z-50 bg-white border-8 border-blue-950 flex flex-col overflow-y-auto"
                 >
                     <div className="flex items-center justify-between w-full px-5 pt-5">
-                        <Link href="/" onClick={closeMenu} aria-label="Gå till startsidan">
+                        <Link href="/" onClick={() => closeMenu(false)} aria-label="Gå till startsidan">
                             <Logo className="h-16 w-auto" />
                         </Link>
                         <button
                             type="button"
-                            onClick={closeMenu}
-                            className="text-2xl"
+                            onClick={() => closeMenu(true)}
+                            className="text-2xl p-2 -m-2"
                             aria-label="Stäng meny"
                             autoFocus
                         >
@@ -116,7 +138,7 @@ export default function Header() {
                     </div>
                     <nav className="flex flex-col items-center pt-10" aria-label="Huvudmeny">
                         <ul className="flex flex-col items-center gap-6 text-lg">
-                            <NavLinks pathname={pathname} onClick={closeMenu} />
+                            <NavLinks pathname={pathname} onClick={() => closeMenu(false)} />
                         </ul>
                     </nav>
                 </div>

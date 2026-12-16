@@ -19,8 +19,16 @@ export const metadata = {
 };
 
 function ExternalLink({ href, children }) {
+    // Skärmläsare får veta att länken öppnas i en ny flik via aria-label
+    // (texten är alltid en enkel sträng här). Utseendet är oförändrat.
     return (
-        <a href={href} target="_blank" rel="noopener noreferrer" className={linkClass}>
+        <a
+            href={href}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={`${children} (öppnas i ny flik)`}
+            className={linkClass}
+        >
             {children}
         </a>
     );
@@ -47,9 +55,9 @@ export default function Privatimport() {
                         .
                     </p>
                     <p className="mb-2">
-                        Våra viner kan man beställa direkt via Systembolaget{" "}
+                        Våra viner kan man beställa direkt via{" "}
                         <ExternalLink href="https://www.systembolaget.se/sortiment/?q=blomdell">
-                            här
+                            Systembolaget
                         </ExternalLink>
                         .
                     </p>

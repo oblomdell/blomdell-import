@@ -1,13 +1,24 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import logo from "@/assets/logo-blue.jpeg";
 import { AGE_STORAGE_KEY } from "@/lib/ageGate";
+import { makeOthersInert } from "@/lib/a11y";
 
 /** Åldersfråga (25 år) som visas första gången man besöker sajten. */
 export default function AgeGate() {
     const [declined, setDeclined] = useState(false);
+    const dialogRef = useRef(null);
+    const releaseRef = useRef(null);
+
+    // Medan frågan visas är sidan bakom overksam (inert): den går inte att tabba
+    // till och läses inte av skärmläsare.
+    useEffect(() => {
+        if (document.documentElement.hasAttribute("data-age-ok")) return;
+        releaseRef.current = makeOthersInert(dialogRef.current);
+        return () => releaseRef.current?.();
+    }, []);
 
     const accept = () => {
         try {
@@ -16,11 +27,16 @@ export default function AgeGate() {
             // Privat läge eller blockerad lagring: släpp in besökaren ändå för det här besöket.
         }
         document.documentElement.setAttribute("data-age-ok", "");
+        releaseRef.current?.();
+        releaseRef.current = null;
+        // Knappen som hade fokus försvinner – flytta fokus till sidans innehåll.
+        document.getElementById("innehall")?.focus();
     };
 
     return (
         <div
             id="aldersfraga"
+            ref={dialogRef}
             role="dialog"
             aria-modal="true"
             aria-labelledby="aldersfraga-rubrik"

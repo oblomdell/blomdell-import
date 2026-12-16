@@ -18,7 +18,8 @@ export default function Card({ product, headingLevel = "h2", eager = false }) {
 
     return (
         <div className="w-full max-w-sm mx-auto rounded overflow-hidden shadow-xl border">
-            <Link href={href} aria-label={`Läs mer om ${productName(product)}`}>
+            {/* Bildlänken är en extra klickyta för mus/finger; skärmläsare och tangentbord använder "Läs mer". */}
+            <Link href={href} tabIndex={-1} aria-hidden="true">
                 <Image
                     // Fast bildyta (h-80, full bredd) så att kortet inte hoppar när bilden laddats.
                     className="w-full h-80 object-contain"
@@ -46,7 +47,7 @@ export default function Card({ product, headingLevel = "h2", eager = false }) {
 
                 <div className="flex flex-col items-center space-y-2">
                     <Link href={href} className="underline">
-                        Läs mer
+                        Läs mer<span className="sr-only"> om {productName(product)}</span>
                     </Link>
                     <OrderButton
                         orderLink={orderLink}

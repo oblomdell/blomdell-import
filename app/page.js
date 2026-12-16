@@ -94,7 +94,8 @@ export default function Home() {
                         >
                             <Link
                                 href={`/produkter/${product.productId}/`}
-                                aria-label={`Gå till produktsidan för ${product.title}`}
+                                tabIndex={-1}
+                                aria-hidden="true"
                             >
                                 <Image
                                     className="max-w-full h-80 w-auto m-auto object-cover"
@@ -116,7 +117,7 @@ export default function Home() {
                                         <p className="text-gray-700 pb-2">{product.brand}</p>
                                     </>
                                 )}
-                                <h2 className="font-bold text-lg">{product.title}</h2>
+                                <h3 className="font-bold text-lg">{product.title}</h3>
                                 <p className="mb-3">{formatPrice(product.price)}</p>
 
                                 <OutOfStockLabel outOfStock={product.outOfStock} />
@@ -127,6 +128,7 @@ export default function Home() {
                                         className="underline"
                                     >
                                         Läs mer
+                                        <span className="sr-only"> om {product.title}</span>
                                     </Link>
                                     <OrderButton
                                         orderLink={product.orderLink}
