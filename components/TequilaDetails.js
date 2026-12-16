@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { TEQUILA_TYPES, TEQUILA_FACTS, BOTTLES, getSameBottleProducts } from "@/lib/tequila";
+import FactList from "@/components/FactList";
 
 /** Liten etikett för tequilasort, t.ex. "Añejo". */
 function TypeBadge({ type, className = "" }) {
@@ -95,18 +96,13 @@ export function TequilaInfo({ product }) {
                     )}
                 </div>
 
-                <dl className="grid grid-cols-1 sm:grid-cols-[auto_minmax(0,1fr)] gap-x-6 sm:gap-y-2 h-fit">
-                    <dt className="text-sm sm:text-base text-gray-600">Innehåll</dt>
-                    <dd className="break-words mb-3 sm:mb-0">Tequila {product.tequilaType}</dd>
-                    <dt className="text-sm sm:text-base text-gray-600">Lagring</dt>
-                    <dd className="break-words mb-3 sm:mb-0">{type.aging}</dd>
-                    {TEQUILA_FACTS.map(([label, value]) => (
-                        <div key={label} className="contents">
-                            <dt className="text-sm sm:text-base text-gray-600">{label}</dt>
-                            <dd className="break-words mb-3 sm:mb-0">{value}</dd>
-                        </div>
-                    ))}
-                </dl>
+                <FactList
+                    rows={[
+                        ["Innehåll", `Tequila ${product.tequilaType}`],
+                        ["Lagring", type.aging],
+                        ...TEQUILA_FACTS,
+                    ]}
+                />
             </div>
         </section>
     );
