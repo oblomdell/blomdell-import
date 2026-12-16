@@ -16,7 +16,7 @@ import { usePathname } from "next/navigation";
 export default function RouteFocusReset() {
     const pathname = usePathname();
     const topRef = useRef(null);
-    const firstRender = useRef(true);
+    const previousPath = useRef(pathname);
     const focusWasInKeep = useRef(false);
 
     // Kom ihåg om fokus senast låg i ett data-keep-focus-område.
@@ -29,10 +29,9 @@ export default function RouteFocusReset() {
     }, []);
 
     useEffect(() => {
-        if (firstRender.current) {
-            firstRender.current = false;
-            return;
-        }
+        // Bara vid verkligt sidbyte (inte vid första laddningen eller Reacts dubbelkörning i dev).
+        if (previousPath.current === pathname) return;
+        previousPath.current = pathname;
         if (focusWasInKeep.current) {
             const current = document.querySelector('[data-keep-focus] [aria-current="page"]');
             if (current) {
