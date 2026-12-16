@@ -19,8 +19,16 @@ export const metadata = {
 };
 
 function ExternalLink({ href, children }) {
+    // Skärmläsare får veta att länken öppnas i en ny flik via aria-label
+    // (texten är alltid en enkel sträng här). Utseendet är oförändrat.
     return (
-        <a href={href} target="_blank" rel="noopener noreferrer" className={linkClass}>
+        <a
+            href={href}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={`${children} (öppnas i ny flik)`}
+            className={linkClass}
+        >
             {children}
         </a>
     );

@@ -45,10 +45,15 @@ export default function SocialLinks({
                         target="_blank"
                         rel="noopener noreferrer"
                         className="flex items-center gap-2 text-blue-950 hover:text-blue-700 transition"
-                        aria-label={showLabels ? undefined : `Blomdell Import på ${label}`}
+                        aria-label={showLabels ? undefined : `Blomdell Import på ${label} (öppnas i ny flik)`}
                     >
                         <Icon className={iconClassName} />
-                        {showLabels && <span>{label}</span>}
+                        {showLabels && (
+                            <span>
+                                {label}
+                                <span className="sr-only"> (öppnas i ny flik)</span>
+                            </span>
+                        )}
                     </a>
                 </li>
             ))}

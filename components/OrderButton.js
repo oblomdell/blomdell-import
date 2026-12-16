@@ -1,4 +1,5 @@
 import Link from "next/link";
+import NewTabNote from "@/components/NewTabNote";
 
 const sizes = {
     // Produktkort
@@ -65,6 +66,7 @@ export default function OrderButton({
         <a href={orderLink} target="_blank" rel="noopener noreferrer" className={classes}>
             {label}
             {productName && <span className="sr-only"> {productName}</span>}
+            <NewTabNote />
         </a>
     );
 }
