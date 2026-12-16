@@ -41,7 +41,7 @@ export function BottleAndContent({ product }) {
                             ? `${product.bottle} finns i flera utseenden, alla med ${product.tequilaType}:`
                             : `${product.bottle} finns med:`}
                     </p>
-                    <ul className="flex flex-wrap justify-center md:justify-start gap-2">
+                    <ul className="flex flex-wrap justify-center md:justify-start gap-2" data-keep-focus>
                         {variants.map((v) => {
                             const current = v.productId === product.productId;
                             return (
