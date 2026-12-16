@@ -6,6 +6,7 @@ import Link from "next/link";
 import Header from "@/components/Header";
 import SocialLinks from "@/components/SocialLinks";
 import AgeGate from "@/components/AgeGate";
+import RouteFocusReset from "@/components/RouteFocusReset";
 import PrefetchImages from "@/components/PrefetchImages";
 import { cardImage } from "@/components/Card";
 import { getProducts } from "@/lib/products";
@@ -63,6 +64,8 @@ export default function RootLayout({ children }) {
                 </noscript>
             </head>
             <body>
+                {/* Först i sidan: fokus flyttas hit vid sidbyte så att första Tab når hopplänken. */}
+                <RouteFocusReset />
                 <a
                     href="#innehall"
                     className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[60] focus:bg-blue-950 focus:text-white focus:px-4 focus:py-2 focus:rounded-md"
