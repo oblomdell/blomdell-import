@@ -20,14 +20,19 @@ export default function Card({ product, headingLevel = "h2", eager = false }) {
         <div className="w-full max-w-sm mx-auto rounded overflow-hidden shadow-xl border">
             {/* Bildlänken är en extra klickyta för mus/finger; skärmläsare och tangentbord använder "Läs mer". */}
             <Link href={href} tabIndex={-1} aria-hidden="true">
-                <Image
-                    // Fast bildyta (h-80, full bredd) så att kortet inte hoppar när bilden laddats.
-                    className="w-full h-80 object-contain"
-                    src={imageSrc}
-                    alt={productName(product)}
-                    {...cardImage}
-                    loading={eager ? "eager" : "lazy"}
-                />
+                {/* <picture>: React lägger annars automatiskt in en <link rel="preload"> för bilden.
+                    Den behövs inte (bilden finns redan i sidans HTML) och blev oanvänd – med en
+                    varning i konsolen – när webbläsaren redan hade en större version i cachen. */}
+                <picture>
+                    <Image
+                        // Fast bildyta (h-80, full bredd) så att kortet inte hoppar när bilden laddats.
+                        className="w-full h-80 object-contain"
+                        src={imageSrc}
+                        alt={productName(product)}
+                        {...cardImage}
+                        loading={eager ? "eager" : "lazy"}
+                    />
+                </picture>
             </Link>
             <div className="text-center pb-4">
                 <p className="text-gray-700 pb-2">{brand}</p>
