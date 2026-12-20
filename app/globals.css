@@ -8,6 +8,11 @@
     outline-offset: 3px;
 }
 
+/* Den fasta blå linjen längst ner (8 px) ska inte skymma det som får fokus när man tabbar. */
+html {
+    scroll-padding-bottom: 1.5rem;
+}
+
 /* Åldersfrågan: dölj när besökaren redan har svarat Ja, och lås skrollning medan den visas. */
 html[data-age-ok] #aldersfraga {
     display: none;

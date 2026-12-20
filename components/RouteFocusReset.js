@@ -42,5 +42,5 @@ export default function RouteFocusReset() {
         topRef.current?.focus({ preventScroll: true });
     }, [pathname]);
 
-    return <span ref={topRef} tabIndex={-1} className="sr-only" />;
+    return <span id="sidans-topp" ref={topRef} tabIndex={-1} className="sr-only" />;
 }

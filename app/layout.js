@@ -76,7 +76,7 @@ export default function RootLayout({ children }) {
                     <Header />
 
                     {/* Main content */}
-                    <div id="innehall" tabIndex={-1} className="outline-none">
+                    <div id="innehall" tabIndex={-1} className="focus-visible:outline-none">
                         {children}
                     </div>
 
@@ -92,7 +92,7 @@ export default function RootLayout({ children }) {
                             </Link>
                             <SocialLinks className="my-3 items-center" />
                             <span>© {new Date().getFullYear()} Blomdell C&M AB.</span>
-                            <span>All rights reserved.</span>
+                            <span lang="en">All rights reserved.</span>
                         </div>
                     </footer>
                 </div>

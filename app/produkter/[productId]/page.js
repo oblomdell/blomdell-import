@@ -103,7 +103,7 @@ export default async function ProductPage({ params }) {
                 href="/produkter/"
                 className="inline-block py-2 mb-6 text-sm hover:underline underline-offset-4"
             >
-                ← Alla produkter
+                <span aria-hidden="true">←</span> Alla produkter
             </Link>
             {/* Texten är toppjusterad så att rubriken står still när man byter variant. */}
             <div className="flex flex-col md:flex-row md:items-start items-center gap-10">
