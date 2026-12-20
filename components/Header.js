@@ -75,11 +75,17 @@ export default function Header() {
             trapTab(e, menuRef.current);
         };
         document.addEventListener("keydown", onKeyDown);
+        // Blir fönstret så brett att mobilmenyn döljs (md, t.ex. surfplatta som vrids eller
+        // utzoomning) stängs den – annars skulle sidan bakom förbli låst.
+        const desktop = window.matchMedia("(min-width: 768px)");
+        const onDesktop = (e) => e.matches && closeMenu(false);
+        desktop.addEventListener("change", onDesktop);
         document.body.style.overflow = "hidden";
         const content = [document.getElementById("innehall"), document.querySelector("footer")].filter(Boolean);
         content.forEach((el) => (el.inert = true));
         return () => {
             document.removeEventListener("keydown", onKeyDown);
+            desktop.removeEventListener("change", onDesktop);
             document.body.style.overflow = "";
             content.forEach((el) => (el.inert = false));
         };

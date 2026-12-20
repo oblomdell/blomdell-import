@@ -147,7 +147,7 @@ export default function Home() {
                     className="group mt-6 inline-flex items-center gap-2 border-2 border-blue-950 px-8 py-3 text-blue-950 font-semibold rounded-md hover:bg-blue-950 hover:text-white transition"
                 >
                     Se alla produkter
-                    <span aria-hidden="true" className="transition group-hover:translate-x-1">
+                    <span aria-hidden="true" className="transition group-hover:translate-x-1 motion-reduce:transition-none motion-reduce:group-hover:translate-x-0">
                         →
                     </span>
                 </Link>

@@ -11,6 +11,9 @@ export default function AgeGate() {
     const [declined, setDeclined] = useState(false);
     const dialogRef = useRef(null);
     const releaseRef = useRef(null);
+    const headingRef = useRef(null);
+    const yesRef = useRef(null);
+    const changedRef = useRef(false);
 
     // Medan frågan visas är sidan bakom overksam (inert): den går inte att tabba
     // till och läses inte av skärmläsare.
@@ -19,6 +22,18 @@ export default function AgeGate() {
         releaseRef.current = makeOthersInert(dialogRef.current);
         return () => releaseRef.current?.();
     }, []);
+
+    // Knappen man tryckte på försvinner när svaret byts – flytta fokus så att det inte
+    // hamnar utanför rutan: till "Tyvärr"-rubriken (som då läses upp) eller tillbaka till Ja.
+    useEffect(() => {
+        if (!changedRef.current) return;
+        (declined ? headingRef.current : yesRef.current)?.focus();
+    }, [declined]);
+
+    const answer = (value) => {
+        changedRef.current = true;
+        setDeclined(value);
+    };
 
     const accept = () => {
         try {
@@ -29,8 +44,9 @@ export default function AgeGate() {
         document.documentElement.setAttribute("data-age-ok", "");
         releaseRef.current?.();
         releaseRef.current = null;
-        // Knappen som hade fokus försvinner – flytta fokus till sidans innehåll.
-        document.getElementById("innehall")?.focus();
+        // Knappen som hade fokus försvinner – börja från sidans topp, som vid en vanlig
+        // sidladdning, så att första Tab når "Hoppa till innehållet".
+        document.getElementById("sidans-topp")?.focus({ preventScroll: true });
     };
 
     return (
@@ -54,7 +70,12 @@ export default function AgeGate() {
 
                     {declined ? (
                         <>
-                            <h2 id="aldersfraga-rubrik" className="text-xl mb-4">
+                            <h2
+                                id="aldersfraga-rubrik"
+                                ref={headingRef}
+                                tabIndex={-1}
+                                className="text-xl mb-4 focus-visible:outline-none"
+                            >
                                 Tyvärr
                             </h2>
                             <p className="mb-6">
@@ -62,7 +83,7 @@ export default function AgeGate() {
                             </p>
                             <button
                                 type="button"
-                                onClick={() => setDeclined(false)}
+                                onClick={() => answer(false)}
                                 className="text-sm underline underline-offset-4"
                             >
                                 Jag svarade fel
@@ -80,6 +101,7 @@ export default function AgeGate() {
                             <div className="flex justify-center gap-4">
                                 <button
                                     type="button"
+                                    ref={yesRef}
                                     onClick={accept}
                                     autoFocus
                                     className="min-w-28 border border-black px-8 py-3 text-white bg-blue-950 hover:bg-blue-800 transition rounded-md"
@@ -88,7 +110,7 @@ export default function AgeGate() {
                                 </button>
                                 <button
                                     type="button"
-                                    onClick={() => setDeclined(true)}
+                                    onClick={() => answer(true)}
                                     className="min-w-28 border border-black px-8 py-3 hover:bg-gray-100 transition rounded-md"
                                 >
                                     Nej
