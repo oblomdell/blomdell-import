@@ -24,8 +24,9 @@ const askClass =
 
 /**
  * "Beställ"-knapp. Styrs helt av produktens data i data/products.json:
- * med "outOfStock": true blir den "Fråga om tillgänglighet", som öppnar ett mejl
- * med produktens namn i ämnesraden.
+ * med "outOfStock": true blir den "Fråga om tillgänglighet", som leder till
+ * kontaktuppgifterna på produktsidan (askHref). En mejllänk fungerar inte för
+ * den som saknar e-postprogram, så den används bara som reserv utan askHref.
  *
  * Interna länkar (t.ex. "/privatimport") öppnas i samma flik,
  * externa (Systembolaget) i en ny flik.
@@ -36,9 +37,19 @@ export default function OrderButton({
     size = "md",
     label = "Beställ",
     productName = "",
+    askHref,
     className = "",
 }) {
     const classes = `${baseClass} ${sizes[size]} ${className}`;
+
+    if (outOfStock && askHref) {
+        return (
+            <Link href={askHref} className={`${askClass} ${askSizes[size]} ${className}`}>
+                Fråga om tillgänglighet
+                {productName && <span className="sr-only"> för {productName}</span>}
+            </Link>
+        );
+    }
 
     if (outOfStock) {
         const subject = `Fråga om tillgänglighet${productName ? ` – ${productName}` : ""}`;
