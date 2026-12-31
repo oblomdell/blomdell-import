@@ -4,6 +4,7 @@ import Card from "@/components/Card";
 import { notFound } from "next/navigation";
 import OrderButton, { OutOfStockLabel } from "@/components/OrderButton";
 import JsonLd from "@/components/JsonLd";
+import OutOfStockContact from "@/components/OutOfStockContact";
 import PrefetchImages from "@/components/PrefetchImages";
 import WineInfo from "@/components/WineInfo";
 import { BottleAndContent, TequilaInfo } from "@/components/TequilaDetails";
@@ -149,14 +150,17 @@ export default async function ProductPage({ params }) {
                         <OutOfStockLabel outOfStock={product.outOfStock} className="mt-3" />
                     )}
 
-                    <OrderButton
-                        orderLink={product.orderLink}
-                        outOfStock={product.outOfStock}
-                        size="lg"
-                        label="Beställ här"
-                        className="mt-5"
-                        productName={name}
-                    />
+                    {product.outOfStock ? (
+                        <OutOfStockContact productName={name} className="mt-5" />
+                    ) : (
+                        <OrderButton
+                            orderLink={product.orderLink}
+                            size="lg"
+                            label="Beställ här"
+                            className="mt-5"
+                            productName={name}
+                        />
+                    )}
 
                 </div>
             </div>
