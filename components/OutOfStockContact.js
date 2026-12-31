@@ -6,15 +6,20 @@ import { linkClass } from "@/lib/styles";
  * Visas på produktsidan i stället för "Beställ" när produkten är tillfälligt slut.
  * Kontaktuppgifterna står i klartext, så att det fungerar även för den som inte
  * har ett e-postprogram (då händer inget när man klickar på en mejllänk).
- * "Fråga om tillgänglighet" på produktkorten leder till produktsidan (överst, så att
- * man ser vilken produkt det gäller – rutan syns direkt på större skärmar).
+ * id="fraga": "Fråga om tillgänglighet" på produktkorten leder hit. På mobil skrollar
+ * sidan till rutan (scroll-mt-24 lämnar pris och "Tillfälligt slut" synliga ovanför).
+ * Från md står rutan bredvid bilden: marginalen (skärmhöjden minus rutans höjd, ~15rem)
+ * gör att sidan stannar överst när hela rutan redan syns, och annars (låga skärmar)
+ * bara skrollar så mycket att rutans nederkant kommer fram.
  */
 export default function OutOfStockContact({ productName, className = "" }) {
     const subject = `Fråga om tillgänglighet – ${productName}`;
     return (
         <section
+            id="fraga"
+            tabIndex={-1}
             aria-labelledby="fraga-rubrik"
-            className={`rounded-md border border-gray-300 p-5 text-center md:text-left ${className}`}
+            className={`scroll-mt-24 md:scroll-mt-[calc(100vh-15rem)] rounded-md border border-gray-300 p-5 text-center md:text-left focus-visible:outline-none ${className}`}
         >
             <h2 id="fraga-rubrik" className="font-semibold mb-1">
                 Fråga om tillgänglighet

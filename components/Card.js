@@ -58,7 +58,7 @@ export default function Card({ product, headingLevel = "h2", eager = false }) {
                         orderLink={orderLink}
                         outOfStock={outOfStock}
                         productName={productName(product)}
-                        askHref={href}
+                        askHref={`${href}#fraga`}
                     />
                 </div>
             </div>
