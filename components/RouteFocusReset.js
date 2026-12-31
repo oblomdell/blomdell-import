@@ -32,14 +32,6 @@ export default function RouteFocusReset() {
         // Bara vid verkligt sidbyte (inte vid första laddningen eller Reacts dubbelkörning i dev).
         if (previousPath.current === pathname) return;
         previousPath.current = pathname;
-        // Länk till en del av sidan (t.ex. /produkter/x/#fraga): fokus dit, så att
-        // skärmläsare och tangentbord fortsätter där sidan skrollats till.
-        const target = window.location.hash && document.getElementById(window.location.hash.slice(1));
-        if (target) {
-            if (!target.hasAttribute("tabindex")) target.setAttribute("tabindex", "-1");
-            target.focus({ preventScroll: true });
-            return;
-        }
         if (focusWasInKeep.current) {
             const current = document.querySelector('[data-keep-focus] [aria-current="page"]');
             if (current) {

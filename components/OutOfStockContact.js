@@ -6,16 +6,15 @@ import { linkClass } from "@/lib/styles";
  * Visas på produktsidan i stället för "Beställ" när produkten är tillfälligt slut.
  * Kontaktuppgifterna står i klartext, så att det fungerar även för den som inte
  * har ett e-postprogram (då händer inget när man klickar på en mejllänk).
- * id="fraga": "Fråga om tillgänglighet" på produktkorten leder hit.
+ * "Fråga om tillgänglighet" på produktkorten leder till produktsidan (överst, så att
+ * man ser vilken produkt det gäller – rutan syns direkt på större skärmar).
  */
 export default function OutOfStockContact({ productName, className = "" }) {
     const subject = `Fråga om tillgänglighet – ${productName}`;
     return (
         <section
-            id="fraga"
-            tabIndex={-1}
             aria-labelledby="fraga-rubrik"
-            className={`scroll-mt-24 rounded-md border border-gray-300 p-5 text-center md:text-left focus-visible:outline-none ${className}`}
+            className={`rounded-md border border-gray-300 p-5 text-center md:text-left ${className}`}
         >
             <h2 id="fraga-rubrik" className="font-semibold mb-1">
                 Fråga om tillgänglighet

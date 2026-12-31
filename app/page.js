@@ -134,7 +134,7 @@ export default function Home() {
                                         orderLink={product.orderLink}
                                         outOfStock={product.outOfStock}
                                         productName={product.title}
-                                        askHref={`/produkter/${product.productId}/#fraga`}
+                                        askHref={`/produkter/${product.productId}/`}
                                     />
                                 </div>
                             </div>

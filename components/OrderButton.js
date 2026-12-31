@@ -25,7 +25,7 @@ const askClass =
 /**
  * "Beställ"-knapp. Styrs helt av produktens data i data/products.json:
  * med "outOfStock": true blir den "Fråga om tillgänglighet", som leder till
- * kontaktuppgifterna på produktsidan (askHref). En mejllänk fungerar inte för
+ * produktsidan med kontaktuppgifterna (askHref). En mejllänk fungerar inte för
  * den som saknar e-postprogram, så den används bara som reserv utan askHref.
  *
  * Interna länkar (t.ex. "/privatimport") öppnas i samma flik,
